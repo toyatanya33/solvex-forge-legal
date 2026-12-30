@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — VaultKeep by Solvex Forge</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --muted: #636366;
+      --accent: #007aff;
+      --green: #34c759;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #98989f;
+        --accent: #0a84ff;
+        --green: #30d158;
+        --border: rgba(255, 255, 255, 0.1);
+        --shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--green);
+      background: rgba(48, 209, 88, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .summary-box {
+      padding: 18px 20px;
+      border-radius: 15px;
+      background: rgba(10, 132, 255, 0.1);
+      border: 1px solid rgba(10, 132, 255, 0.25);
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-top: 26px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, "SF Mono", Consolas, monospace;
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <article class="card">
+      <span class="badge">100% Offline &bull; Zero Data Collection</span>
+      <h1>VaultKeep Privacy Policy</h1>
+      <p class="meta">Publisher: Solvex Forge &middot; Last updated: December 30, 2026</p>
+
+      <div class="summary-box">
+        VaultKeep by Solvex Forge is a 100% offline local encrypted application. It collects zero personal data, telemetry, analytics, or crash reports. All passwords, wallet entries, and encrypted files remain strictly on the user's device protected by Argon2id and AES-256-GCM.
+      </div>
+
+      <h2>1. Data Collection</h2>
+      <p>
+        VaultKeep does not require an account, does not connect to remote servers, and does not collect, transmit, sell, or share any personal information. No analytics, tracking SDKs, advertising identifiers, or automated crash reports are included in the application.
+      </p>
+
+      <h2>2. Local Storage &amp; Encryption</h2>
+      <ul>
+        <li>Your encrypted vault (<code>vault.enc</code>) and encrypted file blobs (<code>files/*.vkf</code>) are stored exclusively in your local Windows user profile directory (<code>%APPDATA%\com.vaultkeep.app\</code>).</li>
+        <li>Vault keys are derived locally using <strong>Argon2id</strong> and all data is encrypted with authenticated <strong>AES-256-GCM</strong>.</li>
+        <li>Your Master Password and Recovery Key never leave your device and are never transmitted over any network.</li>
+      </ul>
+
+      <h2>3. Windows Hello Quick Unlock</h2>
+      <p>
+        If you choose to enable Windows Hello Quick Unlock, biometric or PIN verification is performed locally by Windows (<code>UserConsentVerifier</code>). VaultKeep never accesses or stores biometric data or your Master Password. Only the vault's Data Encryption Key is stored locally protected by Windows DPAPI (<code>hello_key.bin</code>), which is immediately deleted if you disable Quick Unlock or reset your vault.
+      </p>
+
+      <h2>4. User-Initiated Backups</h2>
+      <p>
+        When you export a <code>.vkbackup</code> archive, VaultKeep writes the already-encrypted archive solely to the destination folder you select. You retain full ownership and control over where your backup files are stored or copied.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        If you have questions regarding this Privacy Policy or VaultKeep's local security practices, please contact <strong>Solvex Forge</strong> via the support details listed on our Microsoft Store publisher page or project repository.
+      </p>
+
+      <footer>
+        <span>&copy; 2026 Solvex Forge. All rights reserved.</span>
+        <span>VaultKeep for Windows</span>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
